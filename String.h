@@ -1,5 +1,8 @@
 #pragma once
 
+#include <compare>
+#include <cstring>
+
 class String
 {
 private:
@@ -73,5 +76,25 @@ public:
             left++;
             right--;
         }
+    }
+
+    bool operator==(const String& other) const {
+        return std::strcmp(str, other.str) == 0;
+    }
+
+    bool operator!=(const String& other) const {
+        return !(*this == other);
+    }
+
+    std::strong_ordering operator<=>(const String& other) const {
+        return std::strcmp(str, other.str) <=> 0;
+    }
+
+    char& operator[](int index) {
+        return str[index];
+    }
+
+    const char& operator[](int index) const {
+        return str[index];
     }
 };
